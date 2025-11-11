@@ -1,0 +1,31 @@
+Exercises or Practice Activities
+These exercises will help solidify your understanding of Net::HTTP by building on the examples provided.
+
+Fetching Specific User Posts:
+
+Task: Modify the fetch_posts function to fetch posts only for a specific user ID.
+Hint: The JSONPlaceholder API supports filtering by user ID using a query parameter: https://jsonplaceholder.typicode.com/posts?userId=1. You'll need to construct the uri object accordingly.
+Expected Output: A list of posts, all belonging to userId: 1.
+Implementing a GET Request with Custom Headers:
+
+Task: Create a new function, check_server_status, that makes a GET request to httpbin.org/headers. This endpoint simply reflects the headers it received.
+Requirements:
+Include a custom header like 'X-Custom-Header' with a value of 'My Ruby Client'.
+Include a standard User-Agent header (e.g., 'My Ruby API Explorer/1.0').
+Print the response body and verify that your custom headers are reflected.
+Consideration: httpbin.org supports both HTTP and HTTPS. Use HTTPS for good practice.
+Basic Error Simulation:
+
+Task: Create a function test_unreachable_host that attempts to make a GET request to a deliberately invalid or unreachable hostname (e.g., http://this-domain-does-not-exist.com).
+Requirements:
+Implement begin...rescue blocks to catch potential SocketError or Net::OpenTimeout exceptions.
+Print an appropriate error message when these exceptions occur.
+Why this is important: Understanding how Net::HTTP fails helps you design robust error handling in your applications.
+Combining Operations (Mini Workflow):
+
+Task: Create a sequence of operations:
+Fetch a list of all users from https://jsonplaceholder.typicode.com/users.
+From the fetched list, select one user (e.g., the first user).
+Using the id of that user, create a new post associated with that user on https://jsonplaceholder.typicode.com/posts.
+Print the details of the newly created post.
+Hint: You'll likely need to call your fetch_posts (modified for users) and create_post functions, passing data between them.
